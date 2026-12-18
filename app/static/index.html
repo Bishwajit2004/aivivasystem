@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Viva — AI Examination Studio</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17263a;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}
+    button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650;transition:.18s}
+    button:hover{transform:translateY(-1px);filter:brightness(.97)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .primary{color:white;background:#3869e8}.secondary{background:#eaf0ff;color:#2d55bb}.danger{background:#fff0ed;color:#b24b38}
+    .muted{color:#718096}.small{font-size:.86rem}.brand{font-size:1.13rem;letter-spacing:-.03em;font-weight:800;color:#fff}
+    .brand span{color:#80e0c2}.shell{min-height:100vh;display:grid;grid-template-columns:252px 1fr}
+    aside{background:#101b2c;color:#b9c5d5;padding:26px 18px;display:flex;flex-direction:column;gap:25px}
+    .brand{padding:0 12px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#aab8ca;text-align:left;font-weight:550}
+    .nav button.active,.nav button:hover{background:#202f46;color:#fff}.side-bottom{margin-top:auto;border-top:1px solid #29364a;padding:20px 10px 0}
+    main{padding:34px clamp(20px,4vw,56px);max-width:1450px;width:100%;margin:0 auto}
+    .topbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;gap:16px}
+    h1{font-size:1.8rem;letter-spacing:-.04em;margin:0 0 6px;color:#162338}h2{font-size:1.1rem;margin:0 0 15px}
+    h3{margin:0 0 8px;font-size:1rem}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:750;font-size:.7rem;color:#6682b2}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid #e6ebf2;border-radius:16px;padding:22px;box-shadow:0 6px 24px #172b4508}
+    .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.stat{padding:18px 20px}.stat strong{font-size:1.8rem;display:block;margin-top:8px;letter-spacing:-.04em}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px;margin-bottom:12px}
+    label{font-size:.82rem;font-weight:650;color:#526174}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfe5ed;border-radius:9px;color:#17263a;background:#fff;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#7292ec;box-shadow:0 0 0 3px #3869e81a}textarea{min-height:110px;resize:vertical}
+    .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f4;vertical-align:top}th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:#728198}
+    .badge{display:inline-flex;border-radius:100px;padding:5px 10px;background:#edf3ff;color:#3c64c4;font-size:.76rem;font-weight:700}
+    .badge.green{background:#e8f7f1;color:#248361}.badge.gray{background:#eef1f5;color:#617083}
+    .empty{color:#718096;text-align:center;padding:30px 12px}.notice{border-radius:11px;padding:13px 15px;background:#eff5ff;color:#355892;font-size:.9rem}
+    .notice.warn{background:#fff7e7;color:#825d1c}.error{color:#aa3e35;background:#fff0ed;padding:11px 13px;border-radius:9px;margin:12px 0}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 75% 20%,#e0e9ff 0,transparent 35%),#f4f7fb}
+    .login-card{width:min(460px,100%);background:white;border:1px solid #e6ebf2;border-radius:18px;padding:32px;box-shadow:0 24px 70px #1c31551a}
+    .login-brand{background:#101b2c;padding:18px;border-radius:12px;margin-bottom:25px}.demo{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .demo button{font-size:.77rem;padding:8px 10px}.hidden{display:none!important}.exam-question{font-size:1.25rem;line-height:1.55;margin:12px 0 22px}
+    .progress{height:8px;border-radius:8px;background:#e8edf5;overflow:hidden}.progress span{height:100%;display:block;background:#4d7bf0;transition:width .25s}
+    .timer{font-variant-numeric:tabular-nums;font-weight:750;color:#3a5db4}.rubric{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .rubric div{padding:11px;border:1px solid #edf0f4;border-radius:10px;font-size:.86rem}.rubric strong{float:right}
+    .check{display:flex;align-items:flex-start;gap:9px;font-size:.85rem;color:#526174;line-height:1.4;margin:12px 0}.check input{width:auto;margin-top:3px}
+    footer{font-size:.77rem;color:#8b96a5;padding:14px 0}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}aside{padding:12px 16px;gap:10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-bottom{display:none}main{padding:24px 18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.span-8,.span-6,.span-4{grid-column:span 12}}
+    @media(max-width:520px){.form-grid{grid-template-columns:1fr}.topbar{display:block}.rubric{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:17px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const root = document.getElementById("app");
+    const tokenKey = "viva_access_token";
+    let token = localStorage.getItem(tokenKey) || "";
+    let currentUser = null;
+    let timerId = null;
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    async function api(path, options = {}) {
+      const headers = {"Content-Type":"application/json", ...(options.headers || {})};
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const response = await fetch(path, {...options, headers});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || "Request failed");
+      return data;
+    }
+    function showError(id, message) {
+      const node = document.getElementById(id);
+      if (node) { node.textContent = message; node.classList.remove("hidden"); }
+    }
+    function loginPage(message = "") {
+      clearInterval(timerId);
+      root.innerHTML = `<div class="login-wrap"><section class="login-card">
+        <div class="login-brand"><div class="brand">VIVA<span>•</span> EXAM STUDIO</div><div style="color:#aab8ca;margin-top:7px;font-size:.84rem">AI-assisted oral examinations, made practical.</div></div>
+        <div class="eyebrow">Welcome back</div><h1 style="font-size:1.55rem;margin:6px 0 20px">Sign in to your portal</h1>
+        ${message ? `<div class="error">${escapeHtml(message)}</div>` : ""}
+        <form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" required autocomplete="username" placeholder="you@college.edu"></div>
+        <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password" minlength="8"></div>
+        <button class="primary" style="width:100%">Sign in</button></form>
+        <div class="row spread" style="margin-top:20px"><span class="muted small">New student?</span><button class="secondary small" id="showRegister">Create account</button></div>
+        <div class="demo"><button class="secondary" data-login="admin@viva.local|Admin123!">Demo admin</button><button class="secondary" data-login="faculty@viva.local|Faculty123!">Demo faculty</button><button class="secondary" data-login="student@viva.local|Student123!">Demo student</button></div>
+        <p class="muted small" style="margin-top:15px">Demo passwords are for local evaluation only. Change them before deployment.</p>
+        <div id="registerBox" class="hidden"><hr style="border:0;border-top:1px solid #edf0f4;margin:22px 0"><h2>Create student account</h2>
+        <div id="registerError" class="error hidden"></div><form id="registerForm"><div class="field"><label>Full name</label><input name="full_name" required minlength="2"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password (8+ characters)</label><input name="password" type="password" minlength="8" required></div><button class="primary">Register</button></form></div>
+      </section></div>`;
+      document.getElementById("loginForm").onsubmit = async e => {
+        e.preventDefault();
+        try { const data = await api("/api/auth/login", {method:"POST",body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("password").value})}); acceptLogin(data); }
+        catch (err) { loginPage(err.message); }
+      };
+      document.querySelectorAll("[data-login]").forEach(button => button.onclick = () => {
+        const [email,password] = button.dataset.login.split("|");
+        document.getElementById("email").value=email; document.getElementById("password").value=password;
+        document.getElementById("loginForm").requestSubmit();
+      });
+      document.getElementById("showRegister").onclick = () => document.getElementById("registerBox").classList.toggle("hidden");
+      document.getElementById("registerForm").onsubmit = async e => {
+        e.preventDefault(); const values=Object.fromEntries(new FormData(e.target).entries());
+        try { acceptLogin(await api("/api/auth/register",{method:"POST",body:JSON.stringify(values)})); }
+        catch(err) { showError("registerError",err.message); }
+      };
+    }
+    function acceptLogin(data) {
+      token=data.access_token; localStorage.setItem(tokenKey,token); currentUser=data.user; dashboard();
+    }
+    async function boot() {
+      if (!token) return loginPage();
+      try { currentUser=await api("/api/auth/me"); dashboard(); } catch (_) { token="";localStorage.removeItem(tokenKey);loginPage(); }
+    }
+    function dashboard() {
+      clearInterval(timerId);
+      const role=currentUser.role;
+      const nav=role==="student" ? [["overview","Overview"],["exams","Available exams"],["results","My results"]] :
+        role==="admin" ? [["overview","Overview"],["users","People"],["subjects","Subjects"],["questions","Question bank"],["exams","Examinations"],["sessions","Results & review"]] :
+        [["overview","Overview"],["exams","Examinations"],["sessions","Student results"]];
+      root.innerHTML=`<div class="shell"><aside><div class="brand">VIVA<span>•</span> EXAM STUDIO</div><nav class="nav">${nav.map(([id,label],i)=>`<button data-page="${id}" class="${i===0?"active":""}">${label}</button>`).join("")}</nav><div class="side-bottom"><div style="color:white;font-weight:650">${escapeHtml(currentUser.full_name)}</div><div class="small" style="margin:5px 0 14px">${escapeHtml(currentUser.email)} · ${escapeHtml(role)}</div><button class="secondary" id="logout" style="width:100%">Sign out</button></div></aside>
+      <main><header class="topbar"><div><div class="eyebrow">${escapeHtml(role)} portal</div><h1 id="pageTitle">Overview</h1><div class="muted">A clear view of your viva activity and performance.</div></div><div class="row"><span class="badge green">● Local session</span><button class="secondary" id="mobileLogout">Sign out</button></div></header><div id="content"></div><footer>AI scores are assistive and can be reviewed or overridden by faculty. Viva does not receive or store audio; your browser may use its configured speech service.</footer></main></div>`;
+      document.getElementById("logout").onclick=document.getElementById("mobileLogout").onclick=()=>{token="";localStorage.removeItem(tokenKey);loginPage();};
+      document.querySelectorAll("[data-page]").forEach(button=>button.onclick=()=>{document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));button.classList.add("active");loadPage(button.dataset.page);});
+      loadPage(nav[0][0]);
+    }
+    async function loadPage(page) {
+      const titles={overview:"Overview",users:"People",subjects:"Subjects",questions:"Question bank",exams:"Examinations",sessions:"Results & review",results:"My results"};
+      document.getElementById("pageTitle").textContent=titles[page]||page;
+      const content=document.getElementById("content"); content.innerHTML="<div class='card muted'>Loading…</div>";
+      try {
+        if(page==="overview") await overview(content);
+        else if(page==="users") await usersPage(content);
+        else if(page==="subjects") await subjectsPage(content);
+        else if(page==="questions") await questionsPage(content);
+        else if(page==="exams") await examsPage(content);
+        else if(page==="sessions"||page==="results") await sessionsPage(content,page==="results");
+      } catch(err) { content.innerHTML=`<div class="error">${escapeHtml(err.message)}</div>`; }
+    }
+    async function overview(target) {
+      if(currentUser.role==="student") {
+        const [exams,results]=await Promise.all([api("/api/exams"),api("/api/results")]);
+        const completed=results.filter(item=>item.status==="completed").length;
+        target.innerHTML=`<div class="stats"><div class="card stat"><span class="muted">Available exams</span><strong>${exams.length}</strong></div><div class="card stat"><span class="muted">Completed vivas</span><strong>${completed}</strong></div><div class="card stat"><span class="muted">Your role</span><strong style="font-size:1.2rem">Student</strong></div></div><div class="grid" style="margin-top:18px"><div class="card span-8"><h2>Start your next viva</h2><p class="muted">Choose an available examination to begin an adaptive question-and-answer session.</p><button class="primary" onclick="document.querySelector('[data-page=exams]').click()">Browse examinations</button></div><div class="card span-4"><h2>Privacy first</h2><p class="muted">Voice answers are transcribed in your browser. We save text answers and marks, not audio recordings.</p></div></div>`;
+      } else {
+        const summary=currentUser.role==="admin"?await api("/api/admin/summary"):null;
+        const [exams,sessions]=await Promise.all([api("/api/exams"),api("/api/faculty/sessions")]);
+        const stats=summary||{exams:exams.length,completed_sessions:sessions.filter(s=>s.status==="completed").length,students:new Set(sessions.map(s=>s.student_id)).size,faculty:"—",subjects:"—"};
+        target.innerHTML=`<div class="stats"><div class="card stat"><span class="muted">Students</span><strong>${stats.students}</strong></div><div class="card stat"><span class="muted">Faculty</span><strong>${stats.faculty}</strong></div><div class="card stat"><span class="muted">Subjects</span><strong>${stats.subjects}</strong></div><div class="card stat"><span class="muted">Examinations</span><strong>${stats.exams}</strong></div><div class="card stat"><span class="muted">Completed vivas</span><strong>${stats.completed_sessions}</strong></div></div>
+        <div class="grid" style="margin-top:18px"><div class="card span-8"><div class="row spread"><h2>Recent examination activity</h2><button class="secondary" onclick="document.querySelector('[data-page=sessions]').click()">Review sessions</button></div>${sessionTable(sessions.slice(0,5),false)}</div><div class="card span-4"><h2>Quick start</h2><p class="muted">Create a timed viva with a subject, topic, difficulty, and scoring rubric.</p><button class="primary" onclick="document.querySelector('[data-page=exams]').click()">Manage examinations</button><div class="notice" style="margin-top:18px">Demo AI works locally. Add a Gemini key in <code>.env</code> to enable generated follow-ups and AI rubric evaluation.</div></div></div>`;
+      }
+    }
+    async function usersPage(target) {
+      const users=await api("/api/admin/users");
+      target.innerHTML=`<div class="grid"><section class="card span-4"><h2>Create account</h2><div id="userError" class="error hidden"></div><form id="userForm"><div class="field"><label>Full name</label><input name="full_name" required minlength="2"></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Role</label><select name="role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Admin</option></select></div><div class="field"><label>Temporary password</label><input name="password" type="password" minlength="8" required></div><button class="primary">Create user</button></form></section><section class="card span-8"><h2>Registered people <span class="badge">${users.length}</span></h2>${users.length?`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>${users.map(u=>`<tr><td>${escapeHtml(u.full_name)}</td><td>${escapeHtml(u.email)}</td><td>${escapeHtml(u.role)}</td><td><span class="badge green">${u.is_active?"Active":"Inactive"}</span></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No accounts yet.</div>`}</section></div>`;
+      document.getElementById("userForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/admin/users",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(e.target).entries()))});loadPage("users")}catch(err){showError("userError",err.message)}};
+    }
+    async function subjectsPage(target) {
+      const subjects=await api("/api/subjects");
+      target.innerHTML=`<div class="grid"><section class="card span-4"><h2>Add subject</h2><div id="subjectError" class="error hidden"></div><form id="subjectForm"><div class="field"><label>Subject name</label><input name="name" required minlength="2"></div><div class="field"><label>Description</label><textarea name="description"></textarea></div><button class="primary">Save subject</button></form></section><section class="card span-8"><h2>Subject catalogue</h2>${subjects.length?`<div class="grid">${subjects.map(s=>`<div class="card span-6"><span class="eyebrow">Subject</span><h3 style="margin-top:8px">${escapeHtml(s.name)}</h3><div class="muted small">${escapeHtml(s.description||"No description")}</div></div>`).join("")}</div>`:`<div class="empty">Add a subject to get started.</div>`}</section></div>`;
+      document.getElementById("subjectForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/subjects",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(e.target).entries()))});loadPage("subjects")}catch(err){showError("subjectError",err.message)}};
+    }
+    async function questionsPage(target) {
+      const [subjects,questions]=await Promise.all([api("/api/subjects"),api("/api/questions")]);
+      target.innerHTML=`<div class="grid"><section class="card span-5"><h2>Add question to the bank</h2><div id="questionError" class="error hidden"></div>${subjects.length?`<form id="questionForm"><div class="field"><label>Subject</label><select name="subject_id" required>${subjects.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}</select></div><div class="field"><label>Topic</label><input name="topic" required placeholder="e.g. Database Systems"></div><div class="field"><label>Difficulty</label><select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></div><div class="field"><label>Question prompt</label><textarea name="prompt" required minlength="8"></textarea></div><div class="field"><label>Reference answer (used by the evaluator; hidden from students)</label><textarea name="expected_answer"></textarea></div><button class="primary">Save question</button></form>`:`<div class="notice">Create a subject before adding questions.</div>`}</section><section class="card span-7"><h2>Question bank <span class="badge">${questions.length}</span></h2>${questions.length?`<div class="table-wrap"><table><thead><tr><th>Topic / subject</th><th>Prompt</th><th>Level</th></tr></thead><tbody>${questions.map(q=>`<tr><td><strong>${escapeHtml(q.topic)}</strong><div class="muted small">${escapeHtml(q.subject)}</div></td><td>${escapeHtml(q.prompt)}</td><td><span class="badge gray">${escapeHtml(q.difficulty)}</span></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">The question bank is empty.</div>`}<div class="notice warn" style="margin-top:14px">Reference answers are used only during evaluation and are never sent to the student browser.</div></section><section class="card span-12"><h2>How question selection works</h2><p class="muted">A matching subject, topic, and difficulty supplies the first question. Follow-ups are generated from the student's preceding answer, with difficulty adapted using the previous answer's score. In demo mode, the follow-up uses a local template.</p></section></div>`;
+      const form=document.getElementById("questionForm"); if(form) form.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());data.subject_id=Number(data.subject_id);try{await api("/api/questions",{method:"POST",body:JSON.stringify(data)});e.target.reset();alert("Question saved.")}catch(err){showError("questionError",err.message)}};
+    }
+    async function examsPage(target) {
+      const [exams,subjects]=await Promise.all([api("/api/exams"),api("/api/subjects")]);
+      if(currentUser.role==="student") {
+        target.innerHTML=`<div class="grid">${exams.length?exams.map(e=>`<article class="card span-6"><div class="row spread"><span class="badge">${escapeHtml(e.subject)}</span><span class="badge gray">${escapeHtml(e.difficulty)}</span></div><h2 style="margin-top:17px">${escapeHtml(e.title)}</h2><p class="muted">${escapeHtml(e.topic)} · ${e.question_count} questions · ${e.duration_minutes} min</p><div class="row spread"><span class="muted small">Total marks: ${e.total_marks}</span><button class="primary" onclick="beginExam(${e.id},${e.duration_minutes},${e.question_count})">Start viva</button></div></article>`).join(""):`<div class="card span-12 empty">No active examinations are available.</div>`}</div>`;
+        return;
+      }
+      target.innerHTML=`<div class="grid"><section class="card span-4"><h2>Create examination</h2><div id="examError" class="error hidden"></div>${subjects.length?`<div class="notice" style="margin-bottom:13px">In demo mode, add one question with a reference answer per exam question, using the same subject and topic. Students receive the reference answer after submitting.</div><form id="examForm"><div class="field"><label>Exam title</label><input name="title" required minlength="3"></div><div class="field"><label>Subject</label><select name="subject_id">${subjects.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}</select></div><div class="field"><label>Topic</label><input name="topic" required value="Database Systems"></div><div class="form-grid"><div class="field"><label>Difficulty</label><select name="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></div><div class="field"><label>Duration (min)</label><input type="number" name="duration_minutes" min="5" max="180" value="15" required></div><div class="field"><label>Total marks</label><input type="number" name="total_marks" min="1" value="20" required></div><div class="field"><label>Questions</label><input type="number" name="question_count" min="1" max="20" value="4" required></div></div><button class="primary">Create exam</button></form>`:`<div class="notice">Add a subject before creating an examination.</div>`}</section><section class="card span-8"><h2>Examination catalogue</h2>${exams.length?`<div class="table-wrap"><table><thead><tr><th>Exam</th><th>Subject / topic</th><th>Format</th><th>Status</th></tr></thead><tbody>${exams.map(e=>`<tr><td><strong>${escapeHtml(e.title)}</strong></td><td>${escapeHtml(e.subject)}<div class="muted small">${escapeHtml(e.topic)}</div></td><td>${e.question_count} Q · ${e.duration_minutes} min · ${e.total_marks} pts</td><td><span class="badge ${e.is_active?"green":"gray"}">${e.is_active?"Active":"Inactive"}</span></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">No examinations created.</div>`}</section></div>`;
+      const form=document.getElementById("examForm");if(form)form.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());["subject_id","duration_minutes","question_count"].forEach(k=>data[k]=Number(data[k]));data.total_marks=Number(data.total_marks);try{await api("/api/exams",{method:"POST",body:JSON.stringify(data)});loadPage("exams")}catch(err){showError("examError",err.message)}};
+    }
+    async function sessionsPage(target, own) {
+      const sessions=await api(own?"/api/results":"/api/faculty/sessions");
+      if(own) {
+        target.innerHTML=`<div class="card"><h2>Your examination history</h2>${sessions.length?sessions.map(s=>`<article style="border-top:1px solid #edf0f4;padding:18px 0"><div class="row spread"><div><h3>${escapeHtml(s.exam_title)}</h3><span class="muted small">${new Date(s.started_at).toLocaleString()}</span></div><span class="badge ${s.status==="completed"?"green":"gray"}">${escapeHtml(s.status)}</span></div>${s.status==="in_progress"?`<p class="muted small">Question ${s.question_number} of ${s.question_count} · You can continue this saved session.</p><button class="primary" onclick="resumeExam(${s.id})">Resume viva</button>`:""}${s.responses.length?`<div style="margin-top:12px"><strong>${s.status==="completed"?"Final score":"Saved score"}: ${s.score.toFixed(2)} / ${s.responses.reduce((a,r)=>a+r.max_marks,0).toFixed(2)}</strong>${s.responses.map(r=>`<div class="notice" style="margin-top:10px"><strong>Q:</strong> ${escapeHtml(r.question)}<br><strong>Your answer:</strong> ${escapeHtml(r.answer)}<br><strong>Score:</strong> ${r.final_marks} / ${r.max_marks}<br><strong>Feedback:</strong> ${escapeHtml(r.feedback)}${r.correct_answer?`<br><strong>Correct answer:</strong> ${escapeHtml(r.correct_answer)}`:""}<br><strong>How to improve:</strong> ${escapeHtml(r.suggestions)}</div>`).join("")}</div>`:""}</article>`).join(""):`<div class="empty">Your examination history will appear here.</div>`}</div>`;
+        return;
+      }
+      target.innerHTML=`<div class="card"><div class="row spread"><h2>Student attempts</h2><span class="badge">${sessions.length} sessions</span></div>${sessionTable(sessions,true)}</div>`;
+    }
+    function sessionTable(items, review) {
+      if(!items.length)return `<div class="empty">No student examination activity yet.</div>`;
+      return `<div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Started</th><th>Status</th><th>Score</th>${review?"<th>Review</th>":""}</tr></thead><tbody>${items.map(s=>`<tr><td>${escapeHtml(s.student_name)}<div class="muted small">${escapeHtml(s.student_email)}</div></td><td>${escapeHtml(s.exam_title)}</td><td>${new Date(s.started_at).toLocaleString()}</td><td><span class="badge ${s.status==="completed"?"green":"gray"}">${escapeHtml(s.status)}</span></td><td>${s.score.toFixed(2)}</td>${review?`<td><button class="secondary small" onclick="reviewSession(${s.id})">View answers</button></td>`:""}</tr>`).join("")}</tbody></table></div>`;
+    }
+    async function reviewSession(id) {
+      try {
+        const all=await api("/api/faculty/sessions");const s=all.find(x=>x.id===id);if(!s)return;
+        const content=document.getElementById("content");
+        content.innerHTML=`<div class="card"><div class="row spread"><div><button class="secondary" onclick="loadPage('sessions')">← Back to sessions</button><h2 style="margin-top:18px">${escapeHtml(s.student_name)} · ${escapeHtml(s.exam_title)}</h2></div><span class="badge ${s.status==="completed"?"green":"gray"}">${escapeHtml(s.status)}</span></div>${s.responses.map(r=>`<div class="card" style="margin-top:13px;box-shadow:none"><h3>${escapeHtml(r.question)}</h3><p><strong>Student answer:</strong> ${escapeHtml(r.answer)}</p><div class="rubric">${Object.entries(r.rubric).map(([k,v])=>`<div>${escapeHtml(k.replaceAll("_"," "))}<strong>${v}/5</strong></div>`).join("")}</div><p class="muted"><strong>AI feedback:</strong> ${escapeHtml(r.feedback)}</p>${r.correct_answer?`<p class="muted"><strong>Reference answer:</strong> ${escapeHtml(r.correct_answer)}</p>`:""}<p class="muted"><strong>Suggestion:</strong> ${escapeHtml(r.suggestions)}</p><div class="row"><span>AI marks ${r.marks} / ${r.max_marks}${r.overridden_marks!==null?` · current override ${r.overridden_marks}`:""}</span><input id="mark-${r.id}" type="number" min="0" max="${r.max_marks}" step=".25" placeholder="Override marks" style="max-width:160px"><button class="secondary" onclick="saveMarks(${s.id},${r.id},${r.max_marks})">Save override</button></div></div>`).join("")||`<div class="empty">No submitted answers yet.</div>`}</div>`;
+      }catch(err){alert(err.message)}
+    }
+    async function saveMarks(sessionId,id,max) {
+      const marks=Number(document.getElementById(`mark-${id}`).value);if(!Number.isFinite(marks)||marks<0||marks>max)return alert(`Enter a score from 0 to ${max}.`);
+      try{await api(`/api/responses/${id}/marks`,{method:"PATCH",body:JSON.stringify({marks})});alert("Faculty mark override saved.");reviewSession(sessionId)}catch(err){alert(err.message)}
+    }
+    async function beginExam(examId,duration,count) {
+      const voice=confirm("Enable speech input? Speech uses your browser's recognition service, which may process audio outside this app. Viva does not receive or store audio; only submitted answer text is saved. Choose Cancel for text-only.");
+      try {
+        const state=await api("/api/sessions/start",{method:"POST",body:JSON.stringify({exam_id:examId,voice_consent:voice})});
+        renderQuestion(state,duration*60,count,Date.now());
+      }catch(err){alert(err.message)}
+    }
+    async function resumeExam(sessionId) {
+      try {
+        const state=await api(`/api/sessions/${sessionId}/resume`);
+        renderQuestion(state,state.remaining_seconds,state.question_count,Date.now());
+      }catch(err){alert(err.message);loadPage("results")}
+    }
+    async function endExam(sessionId) {
+      if(!confirm("End this examination now? Your submitted answers will be saved and unanswered questions skipped."))return;
+      try{await api(`/api/sessions/${sessionId}/end`,{method:"POST"});clearInterval(timerId);loadPage("results")}
+      catch(err){alert(err.message)}
+    }
+    function renderQuestion(state,secondsLeft,count,startedAt) {
+      const content=document.getElementById("content");
+      content.innerHTML=`<section class="card"><div class="row spread"><span class="badge">Question ${state.question_number} of ${count}</span><span id="timer" class="timer"></span></div><div class="progress" style="margin-top:15px"><span style="width:${(state.question_number-1)/count*100}%"></span></div><div class="exam-question">${escapeHtml(state.question)}</div>
+        <div class="notice">Answer in your own words. Your answer text and evaluation will be saved with this examination.</div>
+        <form id="answerForm"><div class="field" style="margin-top:16px"><label for="answer">Your answer</label><textarea id="answer" required maxlength="10000" placeholder="Explain your reasoning clearly…"></textarea></div>        <div class="row"><button id="speechButton" type="button" class="secondary ${state.voice_consent?"":"hidden"}">🎙 Start speech input</button><button id="speakQuestion" type="button" class="secondary">🔊 Read question</button><button id="submitAnswer" class="primary">Submit answer</button><button type="button" class="danger" onclick="endExam(${state.session_id})">End viva</button></div></form><div id="evaluation" style="margin-top:18px"></div></section>`;
+      let endAt=startedAt+secondsLeft*1000;
+      clearInterval(timerId);
+      const updateTimer=()=>{const remain=Math.max(0,Math.ceil((endAt-Date.now())/1000));const el=document.getElementById("timer");if(el)el.textContent=`${String(Math.floor(remain/60)).padStart(2,"0")}:${String(remain%60).padStart(2,"0")} remaining`;if(remain===0){clearInterval(timerId);const answer=document.getElementById("answer");if(answer)answer.disabled=true;api(`/api/sessions/${state.session_id}/expire`,{method:"POST"}).then(()=>{const box=document.getElementById("evaluation");if(box)box.innerHTML=`<div class="notice warn">Time is up. Your submitted answers have been saved. <button class="primary" onclick="loadPage('results')">View results</button></div>`}).catch(err=>{const box=document.getElementById("evaluation");if(box)box.innerHTML=`<div class="error">${escapeHtml(err.message)}</div>`})}};
+      updateTimer();timerId=setInterval(updateTimer,1000);
+      document.getElementById("speakQuestion").onclick=()=>{if("speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(state.question))}else alert("Speech synthesis is not supported in this browser.")};
+      const speechButton=document.getElementById("speechButton");
+      if(speechButton)speechButton.onclick=()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition)return alert("Speech recognition is not available in this browser. You can type your answer instead.");const recog=new Recognition();recog.lang="en-US";recog.interimResults=false;recog.onresult=e=>{const box=document.getElementById("answer");box.value+=(box.value?" ":"")+e.results[0][0].transcript};recog.onerror=e=>alert(`Speech input error: ${e.error}`);recog.start()};
+      document.getElementById("answerForm").onsubmit=async e=>{e.preventDefault();const button=document.getElementById("submitAnswer");button.disabled=true;try{
+        const result=await api(`/api/sessions/${state.session_id}/answer`,{method:"POST",body:JSON.stringify({answer:document.getElementById("answer").value})});
+        const ev=result.evaluation;const box=document.getElementById("evaluation");box.innerHTML=`<div class="card" style="background:#f8faff"><div class="row spread"><h2>Answer evaluation</h2><span class="badge ${ev.marks===0?"gray":"green"}">${ev.marks} / ${ev.max_marks}</span></div><div class="rubric">${Object.entries(ev.rubric).map(([k,v])=>`<div>${escapeHtml(k.replaceAll("_"," "))}<strong>${v}/5</strong></div>`).join("")}</div><p>${escapeHtml(ev.feedback)}</p>${ev.correct_answer?`<div class="notice"><strong>Correct answer:</strong> ${escapeHtml(ev.correct_answer)}</div>`:""}<p class="muted"><strong>How to improve:</strong> ${escapeHtml(ev.suggestions)}</p></div>`;
+        if(result.done){clearInterval(timerId);box.innerHTML+=`<div class="notice" style="margin-top:14px">Viva complete. Your result has been saved. <button class="primary" onclick="loadPage('results')">View my results</button></div>`;button.classList.add("hidden")}
+        else {setTimeout(()=>renderQuestion({...state,question:result.next_question,question_number:result.question_number},Math.max(0,Math.ceil((endAt-Date.now())/1000)),count,Date.now()),450)}
+      }catch(err){button.disabled=false;const box=document.getElementById("evaluation");if(err.message.startsWith("Your answer was saved")){button.classList.add("hidden");box.innerHTML=`<div class="notice warn">${escapeHtml(err.message)} <button class="primary" onclick="resumeExam(${state.session_id})">Retry next question</button></div>`}else box.innerHTML=`<div class="error">${escapeHtml(err.message)}</div>`}};
+    }
+    boot();
+  </script>
+</body>
+</html>
